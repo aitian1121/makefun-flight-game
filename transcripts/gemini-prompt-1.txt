@@ -1,0 +1,13 @@
+I am designing an original browser flight game (Canvas 2D, chase view, keyboard+mouse) for a game jam. Please give DESIGN ADVICE ONLY - no code, no pseudocode, no snippets.
+
+Concept so far: "Skyward Vale" - you pilot a small propeller plane through a green river valley between snow-capped mountains at golden hour. You fly through golden rings to score, dodge storm clouds, hot-air balloons and peaks, manage throttle/fuel, three route legs of rising difficulty.
+
+Please advise on:
+1. Flight feel: how throttle, bank/turn, pitch and speed should interact so it feels like flying and rewards discipline (stall, overspeed, energy management ideas).
+2. Mission structure: goals per leg beyond rings (deliveries, time trials, landing) that create decisions with fuel/damage.
+3. Visual composition for screenshots: what makes a chase-view frame instantly read as "flight game" (terrain, aircraft, HUD instruments: altitude, speed, heading).
+4. HUD layout: which instruments matter most and where.
+5. Failure and recovery: crash, near-miss, damage states that read clearly.
+6. Three difficulty escalations across legs that change decisions, not just numbers.
+
+Keep it concise bullet points. Again: design advice only, absolutely no code.
