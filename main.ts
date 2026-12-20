@@ -1,3 +1,8 @@
+// Skyward Vale 云谷航线 — submission entrypoint authored for this flight-game entry.
+// Its only job is packaging: stage the finished static game and its screenshots into the
+// output directory, then let the vendored dossier builder summarize that staged tree.
+// Gameplay code lives entirely under game/; nothing here alters how the game itself runs.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +26,10 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Identity of this entry, named once so diagnostics always point at the right game.
+const ENTRY_NAME = 'Skyward Vale 云谷航线';
+const ENTRY_VERSION = 'flight-game-20261219';
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -47,6 +56,7 @@ try {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
+  console.error(`[${ENTRY_NAME} · ${ENTRY_VERSION}] packaging refused:`);
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
 }
